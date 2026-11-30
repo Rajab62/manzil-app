@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANZIL Ride</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f8;color:#172b3a}
+header{background:#087f72;color:white;padding:22px;border-radius:0 0 25px 25px}
+.logo{font-size:30px;font-weight:bold}
+header p{margin:8px 0 0}
+.container{padding:18px;max-width:500px;margin:auto}
+.card{background:white;padding:18px;border-radius:18px;margin-bottom:15px;box-shadow:0 3px 12px #0000000a}
+h2{margin-top:0}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.vehicles{display:flex;gap:10px}
+.vehicle{flex:1;padding:14px 5px;border:2px solid #ddd;border-radius:12px;text-align:center;cursor:pointer}
+.vehicle.active{border-color:#087f72;background:#e6f5f1}
+button{width:100%;padding:15px;background:#087f72;color:white;border:0;border-radius:12px;font-size:17px;font-weight:bold}
+.price{font-size:28px;color:#087f72;font-weight:bold}
+.small{color:#777;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🚘 MANZIL</div>
+<p>Your journey, your destination.</p>
+<p>Muzaffarabad, Azad Kashmir</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Book Your Ride</h2>
+<input id="pickup" placeholder="📍 Pickup location">
+<input id="destination" placeholder="🏁 Destination">
+</div>
+
+<div class="card">
+<h2>Select Vehicle</h2>
+<div class="vehicles">
+<div class="vehicle active" onclick="choose('Bike',100,35,this)">🏍️<br>Bike</div>
+<div class="vehicle" onclick="choose('Rickshaw',150,50,this)">🛺<br>Rickshaw</div>
+<div class="vehicle" onclick="choose('Car',300,80,this)">🚗<br>Car</div>
+</div>
+
+<div class="card">
+<h2>Trip Distance</h2>
+<input id="km" type="number" min="1" placeholder="Enter distance in KM" oninput="calculate()">
+<p>Estimated Fare</p>
+<div class="price" id="fare">Rs. 100</div>
+<p class="small">Final fare may vary. This is an estimated fare.</p>
+</div>
+
+<div class="card">
+<h2>Payment Method</h2>
+<select id="payment">
+<option>Cash</option>
+<option>Online Payment</option>
+</select>
+<button onclick="book()">Request Ride</button>
+</div>
+
+<div class="card">
+<h2>About MANZIL</h2>
+<p>MANZIL is a ride booking service designed for Muzaffarabad. Our goal is to make travel easy, affordable and convenient.</p>
+</div>
+
+</div>
+
+<script>
+let vehicle="Bike", minimum=100, rate=35;
+
+function choose(v,m,r,el){
+vehicle=v;
+minimum=m;
+rate=r;
+document.querySelectorAll(".vehicle").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+calculate();
+}
+
+function calculate(){
+let km=Number(document.getElementById("km").value)||0;
+let amount=km>0?Math.max(minimum,minimum+rate*km):minimum;
+document.getElementById("fare").innerText="Rs. "+amount;
+}
+
+function book(){
+let p=document.getElementById("pickup").value;
+let d=document.getElementById("destination").value;
+let km=document.getElementById("km").value;
+if(!p||!d||!km){
+alert("Please enter pickup, destination and distance.");
+return;
+}
+alert("MANZIL Ride Request\\nVehicle: "+vehicle+
+"\\nPickup: "+p+"\\nDestination: "+d+
+"\\nDistance: "+km+" KM\\nEstimated Fare: "+document.getElementById("fare").innerText+
+"\\nPayment: "+document.getElementById("payment").value+
+"\\n\\nThis is a demo. Live driver booking is not connected yet.");
+}
+</script>
+
+</body>
+</html>
